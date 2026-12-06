@@ -3,119 +3,1133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ECLIPSE7 — Developer Portfolio & Open-Source Web Utilities</title>
+  <title>ECLIPSE7 — Saiprasad Barure | Software Engineering & Web Systems</title>
+  <meta name="description" content="Official developer portfolio and open-source software engineering hub of Saiprasad Barure (Prasad Reddy) — Founder of ECLIPSE7." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050507;
-      --card: rgba(255, 255, 255, 0.05);
-      --border: rgba(255, 255, 255, 0.12);
-      --accent: #3b82f6;
-      --gold: #eab308;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
+      --bg-void: #030408;
+      --bg-deep: #070b14;
+      --glass-surface: rgba(13, 18, 32, 0.55);
+      --glass-surface-hover: rgba(18, 26, 46, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --glass-border-glow: rgba(59, 130, 246, 0.45);
+      --electric-blue: #3b82f6;
+      --cyan-pulse: #38bdf8;
+      --solar-gold: #f59e0b;
+      --gold-soft: #fbbf24;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top left, #0f172a, var(--bg) 60%);
-      color: var(--text);
+      background: var(--bg-void);
       min-height: 100vh;
-      padding: 3rem 1.5rem;
+      position: relative;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 920px; margin: 0 auto; }
-    header { margin-bottom: 3rem; }
-    .badge {
-      display: inline-block;
-      padding: 0.35rem 0.75rem;
+
+    /* Fullscreen Cosmic Canvas & Ambient Nebula Glows */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.1) 0%, transparent 50%);
+      filter: blur(40px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-void); }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(59, 130, 246, 0.35);
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      color: #60a5fa;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
     }
-    h1 { font-size: 2.5rem; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
-    h1 span { color: var(--gold); }
-    p.subtitle { color: var(--muted); font-size: 1.1rem; max-width: 640px; line-height: 1.6; }
-    .grid {
+    ::-webkit-scrollbar-thumb:hover { background: rgba(59, 130, 246, 0.65); }
+
+    /* Floating Frosted Navigation */
+    nav {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: min(92%, 860px);
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      background: rgba(8, 12, 22, 0.65);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-orb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--electric-blue) 55%, var(--solar-gold));
+      box-shadow: 0 0 14px var(--electric-blue), 0 0 24px rgba(245, 158, 11, 0.5);
+      animation: pulseOrb 3.5s infinite ease-in-out;
+    }
+
+    .brand span { color: var(--solar-gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-cta {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(245, 158, 11, 0.18));
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #fff !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Main Content Container */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8.5rem 1.5rem 5rem;
+    }
+
+    /* Hero Section — Asymmetric Cosmic Layout */
+    .hero {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 3rem;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+      min-height: 76vh;
+      margin-bottom: 6rem;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: var(--cyan-pulse);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: blink 2s infinite;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.15rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #ffffff 15%, #60a5fa 55%, #fbbf24 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-bio {
+      color: var(--text-secondary);
+      font-size: 1.08rem;
+      max-width: 580px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-bio strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--electric-blue), #2563eb);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(59, 130, 246, 0.55);
+    }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 14px;
+      background: var(--glass-surface);
+      backdrop-filter: blur(16px);
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    .btn-glass:hover {
+      background: var(--glass-surface-hover);
+      border-color: rgba(245, 158, 11, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .metric-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-val span { color: var(--solar-gold); }
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Orbital Profile Portrait Card */
+    .orbital-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       padding: 1.5rem;
-      backdrop-filter: blur(12px);
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(59, 130, 246, 0.28);
+      pointer-events: none;
+    }
+
+    .orbit-ring-1 {
+      width: 340px;
+      height: 340px;
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      width: 410px;
+      height: 410px;
+      border-color: rgba(245, 158, 11, 0.2);
+      animation: spinReverse 40s linear infinite;
+    }
+
+    .orbit-satellite {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan-pulse);
+      box-shadow: 0 0 14px var(--cyan-pulse);
+    }
+
+    .orbit-ring-2 .orbit-satellite {
+      background: var(--solar-gold);
+      box-shadow: 0 0 14px var(--solar-gold);
+    }
+
+    .profile-card {
+      position: relative;
+      width: 300px;
+      border-radius: 28px;
+      padding: 1.25rem;
+      background: linear-gradient(160deg, rgba(17, 25, 45, 0.78), rgba(7, 10, 19, 0.88));
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.8),
+        0 0 50px rgba(59, 130, 246, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #1e3a8a, #060913);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 1.1rem;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .profile-card:hover .avatar-frame img {
+      transform: scale(1.05);
+    }
+
+    .eclipse-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(3, 4, 8, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .profile-meta h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .profile-handle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--cyan-pulse);
+      margin-bottom: 0.65rem;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .mini-tag {
+      font-size: 0.72rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--solar-gold);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Projects Grid with Interactive Glow & 3D Tilt */
+    .projects-section {
+      margin-bottom: 6.5rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 1.85rem;
+      background: var(--glass-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: border-color 0.35s ease, transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
     }
-    .card h2 { font-size: 1.2rem; margin-bottom: 0.6rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.25rem; }
-    .card a {
-      color: #60a5fa;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(59, 130, 246, 0.14),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
     }
-    .card a:hover { text-decoration: underline; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      color: var(--muted);
-      font-size: 0.9rem;
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-card:hover {
+      border-color: var(--glass-border-glow);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .project-top {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 1.15rem;
     }
-    footer a { color: var(--text); text-decoration: none; }
+
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(245, 158, 11, 0.16));
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: var(--cyan-pulse);
+    }
+
+    .project-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+    }
+
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.32rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.1);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.22);
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .project-link:hover { color: var(--solar-gold); }
+
+    /* About & Engineering Architecture Bento Section */
+    .about-section {
+      margin-bottom: 6rem;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+    }
+
+    .bento-card {
+      border-radius: 22px;
+      padding: 2rem;
+      background: var(--glass-surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+    }
+
+    .bento-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .bento-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 1rem;
+    }
+
+    .principle-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .principle-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .principle-bullet {
+      color: var(--solar-gold);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .skill-clusters {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .cluster-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--cyan-pulse);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .cluster-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .cluster-pill {
+      font-size: 0.82rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover { color: var(--solar-gold); }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Responsive Parity */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+        padding-top: 1rem;
+      }
+      .hero-bio { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-metrics { justify-content: center; }
+      .projects-grid, .bento-grid { grid-template-columns: 1fr; }
+      .orbit-ring-2 { width: 350px; height: 350px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .profile-card { width: 270px; }
+      .orbit-ring-1 { width: 300px; height: 300px; }
+      .orbit-ring-2 { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">Open-Source Web Engineering</div>
-      <h1>ECLIPSE<span>7</span> Labs</h1>
-      <p class="subtitle">
-        Client-side web applications, interactive 3D WebGL visualizers, and browser-native calculation tools engineered by Saiprasad Barure (Eclipse7-Pixal).
-      </p>
-    </header>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="nebula-layer"></div>
 
-    <section class="grid">
-      <article class="card">
-        <div>
-          <h2>3D Molecular Bonding Visualizer</h2>
-          <p>Interactive Three.js &amp; VSEPR geometry renderer supporting periodic table elements, lone-pair visualization, and real-time orbital camera controls.</p>
-        </div>
-        <a href="https://eclipse7-pixal.github.io/3D-Molecular-Bonding-Visualizer/" target="_blank" rel="noopener">Launch Web App →</a>
-      </article>
+  <!-- Floating Glass Navbar -->
+  <nav>
+    <a href="#" class="brand">
+      <span class="brand-orb"></span>
+      ECLIPSE<span>7</span>
+    </a>
+    <div class="nav-links">
+      <a href="#work">Selected Work</a>
+      <a href="#about">About &amp; Stack</a>
+      <a href="https://github.com/Eclipse7-Pixal" target="_blank" rel="noopener" class="nav-cta">GitHub ↗</a>
+    </div>
+  </nav>
 
-      <article class="card">
-        <div>
-          <h2>Negative Marking Calculation Engine</h2>
-          <p>Local-first client-side scoring and statistical analytics engine built with modular JavaScript and PDF report generation.</p>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="reveal visible">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>SYSTEM ONLINE · ECLIPSE7 LABS</span>
         </div>
-        <a href="https://eclipse7-pixal.github.io/marking-calculator/" target="_blank" rel="noopener">Launch Web App →</a>
-      </article>
 
-      <article class="card">
-        <div>
-          <h2>GitHub Open-Source Repositories</h2>
-          <p>Explore source code, frontend experiments, and client-side browser utilities maintained under Eclipse7-Pixal.</p>
+        <h1>
+          Engineering <span class="gradient-text">Interactive Web Universes</span> &amp; Client-Side Tools.
+        </h1>
+
+        <p class="hero-bio">
+          I'm <strong>Saiprasad Barure</strong> (<strong>Prasad Reddy</strong>), Founder &amp; Lead Developer at <strong>ECLIPSE7</strong>. I architect local-first web applications, 3D WebGL visualizers, Web Audio spatial engines, and browser-native utilities built for speed and privacy.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn-primary">Explore Projects ↓</a>
+          <a href="https://eclipse7.odoo.com/" target="_blank" rel="noopener" class="btn-glass">ECLIPSE7 Portal ↗</a>
         </div>
-        <a href="https://github.com/Eclipse7-Pixal" target="_blank" rel="noopener">View GitHub Profile →</a>
-      </article>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">100<span>%</span></div>
+            <div class="metric-label">Client-Side Privacy</div>
+          </div>
+          <div>
+            <div class="metric-val">3D<span>+</span></div>
+            <div class="metric-label">WebGL &amp; Audio Engines</div>
+          </div>
+          <div>
+            <div class="metric-val">2026</div>
+            <div class="metric-label">Active Release Cycle</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Orbital Profile Card -->
+      <div class="orbital-stage reveal visible">
+        <div class="orbit-ring orbit-ring-1"><span class="orbit-satellite"></span></div>
+        <div class="orbit-ring orbit-ring-2"><span class="orbit-satellite"></span></div>
+
+        <div class="profile-card" id="tilt-profile">
+          <div class="avatar-frame">
+            <!-- Automatically pulls your GitHub profile picture; replace src with 'avatar.jpg' anytime if desired -->
+            <img
+              src="https://avatars.githubusercontent.com/Eclipse7-Pixal"
+              onerror="this.src='https://ui-avatars.com/api/?name=Saiprasad+Barure&background=0f172a&color=60a5fa&size=512&bold=true'"
+              alt="Saiprasad Barure — ECLIPSE7"
+            />
+            <span class="eclipse-badge">FOUNDER · ECLIPSE7</span>
+          </div>
+          <div class="profile-meta">
+            <h2>Saiprasad Barure</h2>
+            <div class="profile-handle">@Eclipse7-Pixal · Prasad Reddy</div>
+            <div class="profile-tags">
+              <span class="mini-tag">WebGL / Three.js</span>
+              <span class="mini-tag">JavaScript ES2026</span>
+              <span class="mini-tag">Python</span>
+              <span class="mini-tag">UI Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      <span>© 2026 ECLIPSE7 · Built with HTML, CSS &amp; JavaScript</span>
-      <a href="https://github.com/Eclipse7-Pixal" target="_blank" rel="noopener">github.com/Eclipse7-Pixal</a>
-    </footer>
-  </div>
+    <!-- Work / Software Projects Section -->
+    <section id="work" class="projects-section">
+      <div class="section-header reveal">
+        <span class="section-kicker">// DEPLOYED SYSTEMS</span>
+        <h2 class="section-title">Featured Software &amp; Web Engines</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card reveal">
+          <div>
+            <div class="project-top">
+              <div class="project-icon">3D</div>
+              <span class="project-status">LIVE · WEBGL</span>
+            </div>
+            <h3>3D Molecular Bonding Visualizer</h3>
+            <p>
+              Real-time interactive VSEPR molecular geometry engine supporting periodic table elements, polyatomic ions, lone-pair orbital rendering, and smooth touch/desktop camera physics.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">Three.js</span>
+              <span class="tech-pill">WebGL</span>
+              <span class="tech-pill">VSEPR Engine</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://eclipse7-pixal.github.io/3D-Molecular-Bonding-Visualizer/" target="_blank" rel="noopener" class="project-link">Launch Application ↗</a>
+            <a href="https://github.com/Eclipse7-Pixal/3D-Molecular-Bonding-Visualizer" target="_blank" rel="noopener" class="project-link">Source Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal">
+          <div>
+            <div class="project-top">
+              <div class="project-icon">Σx</div>
+              <span class="project-status">LIVE · v2.0</span>
+            </div>
+            <h3>ECLIPSE7 Negative Marking Engine</h3>
+            <p>
+              High-precision subject-wise scoring and percentile analytics calculator with optional Firebase cloud history sync and automated multi-page jsPDF performance reports.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">Modular JS</span>
+              <span class="tech-pill">jsPDF</span>
+              <span class="tech-pill">Chart.js</span>
+              <span class="tech-pill">Firebase</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://eclipse7-pixal.github.io/marking-calculator/" target="_blank" rel="noopener" class="project-link">Launch Calculator ↗</a>
+            <a href="https://github.com/Eclipse7-Pixal/marking-calculator" target="_blank" rel="noopener" class="project-link">Source Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal">
+          <div>
+            <div class="project-top">
+              <div class="project-icon">16D</div>
+              <span class="project-status">WEB AUDIO</span>
+            </div>
+            <h3>16D Spatial Audio &amp; Soundstage Studio</h3>
+            <p>
+              Browser-native spatial audio processor using the Web Audio API to render dynamic HRTF binaural panning, multi-band frequency tuning, and real-time acoustic visualization.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">Web Audio API</span>
+              <span class="tech-pill">HRTF Spatial</span>
+              <span class="tech-pill">HTML5 Canvas</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Eclipse7-Pixal" target="_blank" rel="noopener" class="project-link">Explore on GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card reveal">
+          <div>
+            <div class="project-top">
+              <div class="project-icon">E7</div>
+              <span class="project-status">ECOSYSTEM</span>
+            </div>
+            <h3>ECLIPSE7 Platform &amp; Identity Portal</h3>
+            <p>
+              Central web ecosystem featuring client-side PDF normalization suites, Tesseract.js OCR scanning utilities, custom glassmorphic embeds, and student software tools.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">Firebase Auth</span>
+              <span class="tech-pill">Tesseract.js</span>
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Glassmorphism UI</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://eclipse7.odoo.com/" target="_blank" rel="noopener" class="project-link">Visit ECLIPSE7 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About & Technical Philosophy -->
+    <section id="about" class="about-section">
+      <div class="section-header reveal">
+        <span class="section-kicker">// ARCHITECTURE &amp; IDENTITY</span>
+        <h2 class="section-title">About Me &amp; Engineering Philosophy</h2>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card reveal">
+          <h3>Building From First Principles</h3>
+          <p>
+            Based in Maharashtra, India, I combine analytical problem-solving in physics, mathematics, and computer science with hands-on software engineering. Every project under <strong>ECLIPSE7</strong> starts by solving a real bottleneck—turning complex calculations, 3D spatial concepts, and document workflows into zero-friction web software.
+          </p>
+          <ul class="principle-list">
+            <li>
+              <span class="principle-bullet">✦</span>
+              <span><strong>Local-First Execution:</strong> Heavy processing runs directly inside the user's browser—ensuring instant zero-latency responses and strict data privacy.</span>
+            </li>
+            <li>
+              <span class="principle-bullet">✦</span>
+              <span><strong>Tactile Cosmic Aesthetics:</strong> Deep obsidian contrast, frosted glass depth, physics-driven micro-interactions, and responsive desktop/mobile parity.</span>
+            </li>
+            <li>
+              <span class="principle-bullet">✦</span>
+              <span><strong>Self-Contained Craftsmanship:</strong> Clean, dependency-light architectures engineered to stay fast and maintainable across devices.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bento-card reveal">
+          <h3>Core Technologies</h3>
+          <div class="skill-clusters">
+            <div>
+              <div class="cluster-title">Frontend &amp; Graphics</div>
+              <div class="cluster-pills">
+                <span class="cluster-pill">HTML5 / CSS3</span>
+                <span class="cluster-pill">JavaScript (ES6+)</span>
+                <span class="cluster-pill">Three.js / WebGL</span>
+                <span class="cluster-pill">Canvas 2D</span>
+                <span class="cluster-pill">Web Audio API</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="cluster-title">Data, Cloud &amp; Automation</div>
+              <div class="cluster-pills">
+                <span class="cluster-pill">Python</span>
+                <span class="cluster-pill">Firebase Auth &amp; RTDB</span>
+                <span class="cluster-pill">jsPDF &amp; PDF-Lib</span>
+                <span class="cluster-pill">Tesseract.js OCR</span>
+                <span class="cluster-pill">Git &amp; GitHub Pages</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 <strong>ECLIPSE7</strong> · Engineered by Saiprasad Barure (Prasad Reddy)</div>
+    <div class="footer-links">
+      <a href="https://github.com/Eclipse7-Pixal" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://eclipse7.odoo.com/" target="_blank" rel="noopener">ECLIPSE7 Web</a>
+      <a href="https://instagram.com/saiprasadbarure" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Interactive 60FPS Cosmic Starfield & Mouse Gravity Simulation
+    const canvas = document.getElementById('cosmos-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+    const mouse = { x: -1000, y: -1000, radius: 170 };
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    class StarParticle {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : -10;
+        this.z = Math.random() * 1.8 + 0.3;
+        this.size = this.z * 1.15;
+        this.vx = (Math.random() - 0.5) * 0.18 * this.z;
+        this.vy = (Math.random() * 0.25 + 0.08) * this.z;
+        const palette = ['rgba(248,250,252,', 'rgba(96,165,250,', 'rgba(251,191,36,'];
+        this.colorBase = palette[Math.floor(Math.random() * palette.length)];
+        this.alpha = Math.random() * 0.65 + 0.2;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Subtle gravitational pull/repel around cursor
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < mouse.radius) {
+          const force = (mouse.radius - dist) / mouse.radius;
+          this.x -= (dx / dist) * force * 1.4;
+          this.y -= (dy / dist) * force * 1.4;
+        }
+
+        if (this.y > height + 10 || this.x < -10 || this.x > width + 10) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `${this.colorBase}${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      const count = Math.min(Math.floor((width * height) / 11000), 140);
+      particles = Array.from({ length: count }, () => new StarParticle());
+    }
+
+    function animateCosmos() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw subtle constellation lines near cursor
+      for (let i = 0; i < particles.length; i++) {
+        const p1 = particles[i];
+        p1.update();
+        p1.draw();
+
+        const distMouse = Math.hypot(mouse.x - p1.x, mouse.y - p1.y);
+        if (distMouse < 140) {
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - distMouse / 140) * 0.22})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(animateCosmos);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener('mouseleave', () => {
+      mouse.x = -1000;
+      mouse.y = -1000;
+    });
+
+    resizeCanvas();
+    animateCosmos();
+
+    // 2. 3D Parallax Tilt Effect on Profile Card
+    const profileCard = document.getElementById('tilt-profile');
+    if (profileCard && window.matchMedia('(pointer: fine)').matches) {
+      profileCard.addEventListener('mousemove', (e) => {
+        const rect = profileCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        profileCard.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateY(-4px)`;
+      });
+      profileCard.addEventListener('mouseleave', () => {
+        profileCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+      });
+    }
+
+    // 3. Cursor-Tracking Ambient Glow on Project Cards
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 4. Smooth Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
