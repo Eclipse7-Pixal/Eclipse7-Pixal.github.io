@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECLIPSE7 — Developer Portfolio & Open-Source Web Utilities</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #3b82f6;
+      --gold: #eab308;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #0f172a, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 3rem 1.5rem;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header { margin-bottom: 3rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 2.5rem; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+    h1 span { color: var(--gold); }
+    p.subtitle { color: var(--muted); font-size: 1.1rem; max-width: 640px; line-height: 1.6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.25rem; }
+    .card a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .card a:hover { text-decoration: underline; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a { color: var(--text); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Open-Source Web Engineering</div>
+      <h1>ECLIPSE<span>7</span> Labs</h1>
+      <p class="subtitle">
+        Client-side web applications, interactive 3D WebGL visualizers, and browser-native calculation tools engineered by Saiprasad Barure (Eclipse7-Pixal).
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <h2>3D Molecular Bonding Visualizer</h2>
+          <p>Interactive Three.js &amp; VSEPR geometry renderer supporting periodic table elements, lone-pair visualization, and real-time orbital camera controls.</p>
+        </div>
+        <a href="https://eclipse7-pixal.github.io/3D-Molecular-Bonding-Visualizer/" target="_blank" rel="noopener">Launch Web App →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Negative Marking Calculation Engine</h2>
+          <p>Local-first client-side scoring and statistical analytics engine built with modular JavaScript and PDF report generation.</p>
+        </div>
+        <a href="https://eclipse7-pixal.github.io/marking-calculator/" target="_blank" rel="noopener">Launch Web App →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>GitHub Open-Source Repositories</h2>
+          <p>Explore source code, frontend experiments, and client-side browser utilities maintained under Eclipse7-Pixal.</p>
+        </div>
+        <a href="https://github.com/Eclipse7-Pixal" target="_blank" rel="noopener">View GitHub Profile →</a>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 ECLIPSE7 · Built with HTML, CSS &amp; JavaScript</span>
+      <a href="https://github.com/Eclipse7-Pixal" target="_blank" rel="noopener">github.com/Eclipse7-Pixal</a>
+    </footer>
+  </div>
+</body>
+</html>
